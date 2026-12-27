@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScrollPouch — Gallery of Features</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       ScrollPouch — Exclusive Light Paper Design Tokens
+       Warm paper backgrounds, delicate borders, deep forest-green accents,
+       and crisp charcoal ink typography.
+       ===================================================================== */
+    :root {
+      --bg-canvas: #f8f7f3;
+      --bg-paper: #fdfcfa;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f3f1ec;
+      --border-hairline: #e4e0d8;
+      --border-strong: #cfc9bd;
+      --ink-primary: #1f2421;
+      --ink-secondary: #5c635e;
+      --ink-muted: #767d78;
+      --accent: #1d453b;
+      --accent-hover: #245548;
+      --accent-tint: #e6efec;
+      --accent-tint-text: #1d453b;
+      --accent-ink: #ffffff;
+      --badge-bg: #efeae0;
+      --shadow-card: 0 2px 12px rgba(31, 36, 33, 0.04);
+      --shadow-float: 0 20px 44px rgba(31, 36, 33, 0.11);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-serif-editorial {
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    }
+
+    .font-mono-code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .sp-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .sp-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-float);
+    }
+
+    .sp-surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .sp-btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .sp-btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .sp-btn-ghost {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .sp-btn-ghost:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface-alt);
+    }
+
+    .sp-accent-tint {
+      background-color: var(--accent-tint);
+      color: var(--accent-tint-text);
+    }
+
+    .sp-code-pill {
+      background-color: var(--badge-bg);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .sp-muted {
+      color: var(--ink-secondary);
+    }
+
+    .sp-subtle {
+      color: var(--ink-muted);
+    }
+
+    /* Device Frame Chrome */
+    .device-bar {
+      background-color: var(--bg-surface-alt);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Screenshot image hover zoom */
+    .shot-img {
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .group:hover .shot-img {
+      transform: scale(1.02);
+    }
+
+    /* Lightbox backdrop */
+    #lightbox {
+      background-color: rgba(18, 22, 20, 0.9);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1d453b] selection:text-white">
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md"
+          style="background-color: rgba(253, 252, 250, 0.92); border-color: var(--border-hairline);">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <!-- Brand Icon + Wordmark -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <img src="sp_icon_512x512.png" alt="ScrollPouch app icon"
+             class="h-9 w-9 rounded-xl border object-cover shadow-sm transition-transform group-hover:scale-105"
+             style="border-color: var(--border-hairline);"
+             onerror="this.onerror=null; this.src='https://placehold.co/72x72/1d453b/ffffff?text=SP';" />
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif-editorial text-xl font-semibold tracking-tight">ScrollPouch</span>
+          <span class="hidden rounded-md px-1.5 py-0.5 font-mono-code text-[10px] sm:inline-block"
+                style="background-color: var(--badge-bg); color: var(--ink-muted);">
+            16 Screenshots
+          </span>
+        </div>
+      </a>
+
+      <!-- Primary Header CTA -->
+      <a href="https://scrollpouch.ai.studio" target="_blank" rel="noopener noreferrer"
+         class="sp-btn-primary shrink-0 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+        Open App →
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pt-16">
+      <div class="mx-auto max-w-3xl text-center">
+        <!-- App Icon Emblem -->
+        <div class="mb-6 flex justify-center">
+          <img src="sp_icon_512x512.png" alt="ScrollPouch Emblem"
+               class="h-20 w-20 rounded-xl border-2 object-cover shadow-lg sm:h-24 sm:w-24"
+               style="border-color: var(--border-strong);"
+               onerror="this.onerror=null; this.src='https://placehold.co/192x192/1d453b/ffffff?text=ScrollPouch';" />
+        </div>
+
+        <a href="https://scrollpouch.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="sp-surface-alt sp-muted mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium transition-colors hover:border-[var(--accent)]">
+          <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);"></span>
+          Live at <span class="font-mono-code font-medium" style="color: var(--ink-primary);">scrollpouch.ai.studio</span>
+        </a>
+
+        <h1 class="font-serif-editorial text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl" style="line-height: 1.08;">
+          Your notes, styled like paper.<br class="hidden sm:inline" /> Organized like a system.
+        </h1>
+
+        <p class="sp-muted mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">
+          ScrollPouch pairs a calm, local-first offline workspace with optional WebDAV sync, a zoomable spatial Matrix canvas, and 87 live CLI commands — all running seamlessly on desktop and mobile.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://scrollpouch.ai.studio" target="_blank" rel="noopener noreferrer"
+             class="sp-btn-primary rounded-xl px-6 py-3 text-sm font-semibold shadow-sm">
+            Launch ScrollPouch →
+          </a>
+          <a href="#gallery" class="sp-btn-ghost rounded-xl px-6 py-3 text-sm font-medium">
+            Explore 16 Features ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Filterable Feature Gallery -->
+    <section id="gallery" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+      <!-- Toolbar: Heading + Device Filter Toggle -->
+      <div class="flex flex-col gap-5 border-b pb-6 lg:flex-row lg:items-end lg:justify-between"
+           style="border-color: var(--border-hairline);">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-wider sp-subtle">Gallery of Features</span>
+          <h2 class="mt-1 font-serif-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
+            Every screen, desktop &amp; mobile
+          </h2>
+          <p class="mt-1.5 text-sm sp-muted">
+            Showing <span id="visible-count" class="font-mono-code font-semibold" style="color: var(--ink-primary);">16</span> of 16 screenshots. Click any card to inspect full-screen.
+          </p>
+        </div>
+
+        <!-- Device Filter Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium sp-subtle mr-1">Device:</span>
+          <button type="button" data-device="All"
+                  class="device-tab sp-btn-primary cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold">
+            All Devices
+          </button>
+          <button type="button" data-device="Desktop"
+                  class="device-tab sp-btn-ghost cursor-pointer rounded-xl px-3 py-1.5 text-xs font-medium">
+            Desktop (8)
+          </button>
+          <button type="button" data-device="Mobile"
+                  class="device-tab sp-btn-ghost cursor-pointer rounded-xl px-3 py-1.5 text-xs font-medium">
+            Mobile (8)
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Feature category filters">
+        <button type="button" data-category="All"
+                class="cat-tab sp-btn-primary cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold">
+          All (16)
+        </button>
+        <button type="button" data-category="Workspace"
+                class="cat-tab sp-btn-ghost cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium">
+          Workspace
+        </button>
+        <button type="button" data-category="Onboarding"
+                class="cat-tab sp-btn-ghost cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium">
+          Onboarding
+        </button>
+        <button type="button" data-category="Editor & Docs"
+                class="cat-tab sp-btn-ghost cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium">
+          Editor &amp; Docs
+        </button>
+        <button type="button" data-category="Command Bar"
+                class="cat-tab sp-btn-ghost cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium">
+          Command Bar
+        </button>
+        <button type="button" data-category="Matrix Canvas"
+                class="cat-tab sp-btn-ghost cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium">
+          Matrix Canvas
+        </button>
+        <button type="button" data-category="Search"
+                class="cat-tab sp-btn-ghost cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium">
+          Search
+        </button>
+      </div>
+
+      <!-- Gallery Grid (generous spacing for rich descriptions; 1 col on mobile, multiples of 2 on larger screens) -->
+      <div id="gallery-grid" class="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. Mid-Page CTA Banner -->
+    <section class="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
+      <div class="sp-card flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center sm:p-10"
+           style="background-color: var(--bg-paper);">
+        <div class="max-w-xl">
+          <h2 class="font-serif-editorial text-2xl font-semibold sm:text-3xl">
+            Ready to try ScrollPouch?
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed sp-muted">
+            Start offline with private on-device storage, organize spatially on the Matrix canvas, or connect directly to your own WebDAV server.
+          </p>
+        </div>
+        <a href="https://scrollpouch.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="sp-btn-primary shrink-0 rounded-xl px-6 py-3 text-sm font-semibold shadow-sm">
+          Open scrollpouch.ai.studio →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Editorial Footer -->
+  <footer class="border-t" style="border-color: var(--border-hairline); background-color: var(--bg-paper);">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div class="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+        <div class="flex items-center gap-3">
+          <img src="sp_icon_512x512.png" alt="ScrollPouch icon"
+               class="h-8 w-8 rounded-xl border object-cover"
+               style="border-color: var(--border-hairline);"
+               onerror="this.onerror=null; this.src='https://placehold.co/64x64/1d453b/ffffff?text=SP';" />
+          <div>
+            <span class="font-serif-editorial text-base font-semibold">ScrollPouch</span>
+            <span class="ml-2 text-xs sp-subtle">· Light paper edition</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs sp-muted">
+          <a href="https://scrollpouch.ai.studio" target="_blank" rel="noopener noreferrer"
+             class="font-mono-code underline underline-offset-2 hover:text-[var(--ink-primary)]">
+            https://scrollpouch.ai.studio
+          </a>
+          <span>© 2026 ScrollPouch</span>
+        </div>
+      </div>
+
+      <p class="mt-6 border-t pt-5 text-center text-[11px] sp-subtle" style="border-color: var(--border-hairline);">
+        Note: When viewing this HTML file locally, ensure <span class="font-mono-code">sp_icon_512x512.png</span> and <span class="font-mono-code">sp_001.png</span>–<span class="font-mono-code">sp_016.png</span> reside in the same directory as <span class="font-mono-code">index.html</span>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 6. Full-Screen Lightbox Viewer -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 sm:p-6"
+       role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <!-- Top bar -->
+    <div class="mb-3 flex w-full max-w-5xl items-center justify-between text-white">
+      <div class="flex items-center gap-2.5">
+        <span id="lightbox-file" class="rounded-md bg-white/10 px-2 py-0.5 font-mono-code text-xs text-white/95">sp_001.png</span>
+        <span id="lightbox-meta" class="text-xs text-white/75">Desktop · Workspace</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="lightbox-counter" class="font-mono-code text-xs text-white/70">1 / 16</span>
+        <button id="lightbox-close" type="button" aria-label="Close lightbox"
+                class="cursor-pointer rounded-xl bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/20">
+          Esc ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Image stage -->
+    <div class="relative flex w-full max-w-5xl flex-1 items-center justify-center overflow-hidden">
+      <button id="lightbox-prev" type="button" aria-label="Previous screenshot"
+              class="absolute left-1 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/55 text-xl text-white hover:bg-black/80 sm:left-3">
+        ‹
+      </button>
+
+      <img id="lightbox-img" src="" alt=""
+           class="max-h-[68vh] w-auto max-w-full rounded-xl border border-white/15 object-contain shadow-2xl" />
+
+      <button id="lightbox-next" type="button" aria-label="Next screenshot"
+              class="absolute right-1 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/55 text-xl text-white hover:bg-black/80 sm:right-3">
+        ›
+      </button>
+    </div>
+
+    <!-- Caption bar -->
+    <div class="mt-4 w-full max-w-3xl text-center text-white">
+      <h3 id="lightbox-title" class="font-serif-editorial text-xl font-semibold"></h3>
+      <p id="lightbox-caption" class="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-sm"></p>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 1. Gallery Data (Strictly sp_001.png through sp_016.png, exact exts)
+    // =====================================================================
+    const galleryItems = [
+      {
+        src: "sp_001.png",
+        device: "Desktop",
+        category: "Workspace",
+        title: "Unfiled Notes — Desktop Workspace",
+        caption: "The three-column desktop layout opens on Unfiled Notes, featuring the sidebar with smart views (Reminders, Pinned, Images & PDFs, Archived, Recently Deleted), collapsible nested folders, and a live tag list. The centerpiece Studio Command Center note demonstrates interactive inline fields (Sprint Status dropdown, Target Launch date picker, Focus Hours stepper), a 71% release checklist progress bar, connected note links, and a right-hand quick-move folder rail."
+      },
+      {
+        src: "sp_002.png",
+        device: "Mobile",
+        category: "Workspace",
+        title: "Unfiled Notes — Mobile View",
+        caption: "The responsive mobile view condenses the desktop workspace into a focused single-column feed with quick top-bar icons for Docs, Find, Sync, Display settings, and creating a new note. The command bar and Grid/Folder/Matrix view switcher sit neatly above the Studio Command Center card so inline controls and checklists remain easy to tap on the go."
+      },
+      {
+        src: "sp_003.png",
+        device: "Desktop",
+        category: "Onboarding",
+        title: "Welcome & Storage Setup — Desktop",
+        caption: "A calm onboarding screen lets you choose between keeping notes privately offline on your device (with options to start fresh or import a JSON backup) or connecting directly to a WebDAV server for cross-device sync."
+      },
+      {
+        src: "sp_004.png",
+        device: "Mobile",
+        category: "Onboarding",
+        title: "Welcome & Storage Setup — Mobile",
+        caption: "On smaller screens, the Local and WebDAV Sync storage cards stack cleanly with generous touch targets and a prominent Continue button, making first-run setup effortless on phones and tablets."
+      },
+      {
+        src: "sp_005.png",
+        device: "Desktop",
+        category: "Workspace",
+        title: "Reminders Board — Desktop",
+        caption: "The Reminders smart view displays five active notes in a horizontal card grid, blending pinned photography (such as the North Studio Floorplan and Stoneware Glaze Study), rich prose, inline dropdowns, and checklists. Each card footer shows timestamps, word counts, folder paths, and quick actions to open in Matrix, pin, reorder, or delete."
+      },
+      {
+        src: "sp_006.png",
+        device: "Mobile",
+        category: "Workspace",
+        title: "Reminders View — Mobile",
+        caption: "The mobile Reminders view filters directly via the /rem > command prompt and presents each reminder card at full width with clear typography, callout blocks, reminder bell indicators, and one-tap organization controls at the bottom of the card."
+      },
+      {
+        src: "sp_007.png",
+        device: "Desktop",
+        category: "Editor & Docs",
+        title: "Built-In Interactive /docs Handbook — Desktop",
+        caption: "ScrollPouch ships with a live, interactive handbook (00-index.md) rendered inside the app with Write, Preview, Files, Details, and Split tabs. Tables display real-time workspace metrics (active notes, folders, pinned notes, reminders, open tasks, and total words) alongside a quick-start checklist and chapter index."
+      },
+      {
+        src: "sp_008.png",
+        device: "Mobile",
+        category: "Editor & Docs",
+        title: "Built-In /docs Chapters — Mobile",
+        caption: "On mobile, the documentation handbook reflows into a crisp scrollable table with clean tab navigation, letting you browse guides for getting started, interface views, Markdown syntax, smart tables, and markup notes right from your phone."
+      },
+      {
+        src: "sp_009.png",
+        device: "Desktop",
+        category: "Command Bar",
+        title: "Command Bar Directory Listing (ls /)",
+        caption: "Summoned from the command bar, ls / opens a fast keyboard-driven modal listing user folders (with subfolder and note counts), smart system directories (/pin, /rem, /att, /arch, /del, /tmpl, /config, /docs, /hid), and unfiled notes with arrow-key selection."
+      },
+      {
+        src: "sp_010.png",
+        device: "Mobile",
+        category: "Command Bar",
+        title: "Directory Tree Explorer (tree /Studio Projects)",
+        caption: "The tree command outputs an ASCII directory hierarchy with a one-tap Copy button and a concise legend explaining folder tags ([fd], [sf]), note formats ([md], [rt], [ml]), and system entries ([tp], [cf], [dc])."
+      },
+      {
+        src: "sp_011.png",
+        device: "Desktop",
+        category: "Matrix Canvas",
+        title: "Spatial Matrix Canvas — Desktop",
+        caption: "The infinite grid canvas lets you arrange notes freely, group them into Saved Views (such as Studio Overview and Launch Focus), and trace relationships with curved connector arrows. A bottom dock provides quick access to Import, Links, Show, Open, Tags, Folders, Pinned, Format, Tint, zoom controls, and Auto-arrange."
+      },
+      {
+        src: "sp_012.png",
+        device: "Mobile",
+        category: "Matrix Canvas",
+        title: "Spatial Matrix Canvas — Mobile",
+        caption: "Even on a phone, the Matrix view preserves Saved Views, linked note pills (like Quick Morning Captures and Weekly Studio Standup), and crisp connector lines alongside a horizontally scrollable bottom toolbar for importing and managing links."
+      },
+      {
+        src: "sp_013.png",
+        device: "Desktop",
+        category: "Editor & Docs",
+        title: "Create a New Note Modal",
+        caption: "Clicking + New note opens a clean four-format picker letting you start with Rich Text (formatted prose), Markdown (tasks, tables, and forms), Markup (sanitized HTML), or OCR Scan (on-device document scanning)."
+      },
+      {
+        src: "sp_014.png",
+        device: "Mobile",
+        category: "Editor & Docs",
+        title: "Markdown Editor & Internal Link Helper — Mobile",
+        caption: "Inside the mobile Markdown editor (03-markdown.md), an inline Internal Link popover helps you pick target notes and choose link behavior (Show, Open, View, or Matrix) without memorizing syntax, flanked by formatting controls for headings, bold, italics, and code."
+      },
+      {
+        src: "sp_015.png",
+        device: "Desktop",
+        category: "Editor & Docs",
+        title: "Split-Pane Markdown Editor & Command Reference",
+        caption: "The desktop split view pairs a live Markdown source editor on the left with a formatted preview on the right, including scroll-lock syncing and a full toolbar for headings, directives, variables, forms, and attachments while documenting all 87 built-in commands (10-command-line.md)."
+      },
+      {
+        src: "sp_016.png",
+        device: "Mobile",
+        category: "Search",
+        title: "Instant Search & Filter Modal — Mobile",
+        caption: "The Search & filter dialog surfaces matching notes as you type, complete with a toggle to include System/Hidden files, quick-result previews with format icons and dates, a Reset action, and a button to view filtered results in the main workspace."
+      }
+    ];
+
+    // =====================================================================
+    // 2. State & Filtering
+    // =====================================================================
+    let activeCategory = "All";
+    let activeDevice = "All";
+    let filteredItems = [...galleryItems];
+
+    const galleryGrid = document.getElementById("gallery-grid");
+    const visibleCountEl = document.getElementById("visible-count");
+
+    function renderGallery() {
+      filteredItems = galleryItems.filter((item) => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchDev = activeDevice === "All" || item.device === activeDevice;
+        return matchCat && matchDev;
+      });
+
+      visibleCountEl.textContent = filteredItems.length;
+
+      if (filteredItems.length === 0) {
+        galleryGrid.innerHTML = `
+          <div class="sp-card col-span-full flex flex-col items-center justify-center p-12 text-center">
+            <p class="font-serif-editorial text-xl font-medium">No screenshots match this filter</p>
+            <p class="mt-1 text-sm sp-muted">Try resetting the category or device filter to view all 16 features.</p>
+          </div>
+        `;
+        return;
+      }
+
+      galleryGrid.innerHTML = filteredItems.map((item, idx) => {
+        const isMobile = item.device === "Mobile";
+        const frameChrome = isMobile
+          ? `<div class="device-bar flex items-center justify-between px-3.5 py-2">
+               <span class="h-1.5 w-8 rounded-full" style="background-color: var(--border-strong);"></span>
+               <span class="font-mono-code text-[10px] sp-subtle">${item.src}</span>
+               <span class="rounded px-1.5 py-0.5 text-[10px] font-medium sp-accent-tint">Mobile</span>
+             </div>`
+          : `<div class="device-bar flex items-center justify-between px-3.5 py-2">
+               <div class="flex items-center gap-1.5">
+                 <span class="h-2 w-2 rounded-full" style="background-color: var(--border-strong);"></span>
+                 <span class="h-2 w-2 rounded-full" style="background-color: var(--border-strong);"></span>
+                 <span class="h-2 w-2 rounded-full" style="background-color: var(--border-strong);"></span>
+               </div>
+               <span class="font-mono-code text-[10px] sp-subtle">${item.src}</span>
+               <span class="rounded px-1.5 py-0.5 text-[10px] font-medium sp-accent-tint">Desktop</span>
+             </div>`;
+
+        const imgWrapper = isMobile
+          ? `<div class="flex items-center justify-center p-3.5" style="background-color: var(--bg-surface-alt);">
+               <div class="overflow-hidden rounded-[18px] border-2 shadow-md" style="border-color: var(--border-strong);">
+                 <img src="${item.src}" alt="${item.title} (${item.device})"
+                      class="shot-img h-[250px] w-auto object-cover object-top"
+                      onerror="this.onerror=null; this.src='https://placehold.co/240x420/f3f1ec/1f2421?text=${item.src}';" />
+               </div>
+             </div>`
+          : `<div class="overflow-hidden p-3" style="background-color: var(--bg-surface-alt);">
+               <div class="overflow-hidden rounded-lg border" style="border-color: var(--border-hairline);">
+                 <img src="${item.src}" alt="${item.title} (${item.device})"
+                      class="shot-img aspect-[16/10] w-full object-cover object-top"
+                      onerror="this.onerror=null; this.src='https://placehold.co/640x400/f3f1ec/1f2421?text=${item.src}';" />
+               </div>
+             </div>`;
+
+        return `
+          <article class="sp-card sp-card-hover group flex cursor-pointer flex-col overflow-hidden"
+                   data-index="${idx}" role="button" tabindex="0" aria-label="Open ${item.title} in lightbox">
+            ${frameChrome}
+            ${imgWrapper}
+            <div class="flex flex-1 flex-col p-6">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <span class="sp-code-pill">${item.category}</span>
+                <span class="text-[11px] font-medium sp-subtle transition-colors group-hover:text-[var(--accent)]">Inspect →</span>
+              </div>
+              <h3 class="font-serif-editorial text-lg font-semibold leading-snug">${item.title}</h3>
+              <p class="mt-2 text-[13px] leading-relaxed sp-muted">${item.caption}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      galleryGrid.querySelectorAll("article").forEach((card) => {
+        const open = () => openLightbox(Number(card.getAttribute("data-index")), filteredItems);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // Category filter click handlers
+    const catTabs = document.querySelectorAll(".cat-tab");
+    catTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeCategory = tab.getAttribute("data-category");
+        catTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("sp-btn-primary", isActive);
+          t.classList.toggle("font-semibold", isActive);
+          t.classList.toggle("sp-btn-ghost", !isActive);
+          t.classList.toggle("font-medium", !isActive);
+        });
+        renderGallery();
+      });
+    });
+
+    // Device filter click handlers
+    const deviceTabs = document.querySelectorAll(".device-tab");
+    deviceTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeDevice = tab.getAttribute("data-device");
+        deviceTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("sp-btn-primary", isActive);
+          t.classList.toggle("font-semibold", isActive);
+          t.classList.toggle("sp-btn-ghost", !isActive);
+          t.classList.toggle("font-medium", !isActive);
+        });
+        renderGallery();
+      });
+    });
+
+    // =====================================================================
+    // 3. Lightbox Viewer
+    // =====================================================================
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbCaption = document.getElementById("lightbox-caption");
+    const lbFile = document.getElementById("lightbox-file");
+    const lbMeta = document.getElementById("lightbox-meta");
+    const lbCounter = document.getElementById("lightbox-counter");
+
+    let lbList = galleryItems;
+    let lbIndex = 0;
+
+    function updateLightbox() {
+      const item = lbList[lbIndex];
+      lbImg.src = item.src;
+      lbImg.alt = `${item.title} (${item.device})`;
+      lbTitle.textContent = item.title;
+      lbCaption.textContent = item.caption;
+      lbFile.textContent = item.src;
+      lbMeta.textContent = `${item.device} · ${item.category}`;
+      lbCounter.textContent = `${lbIndex + 1} / ${lbList.length}`;
+    }
+
+    function openLightbox(index, list) {
+      lbList = list;
+      lbIndex = index;
+      updateLightbox();
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function prevLightbox() {
+      lbIndex = (lbIndex - 1 + lbList.length) % lbList.length;
+      updateLightbox();
+    }
+
+    function nextLightbox() {
+      lbIndex = (lbIndex + 1) % lbList.length;
+      updateLightbox();
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-prev").addEventListener("click", prevLightbox);
+    document.getElementById("lightbox-next").addEventListener("click", nextLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") prevLightbox();
+      if (e.key === "ArrowRight") nextLightbox();
+    });
+
+    // Initial render
+    renderGallery();
+  </script>
+</body>
+</html>
